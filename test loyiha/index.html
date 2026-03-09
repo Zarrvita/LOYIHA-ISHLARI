@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Darslardan Test | IT Girl</title>
+    <!-- Google Fonts & Font Awesome -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Inter", sans-serif;
+            background: linear-gradient(145deg, #f9f2f5 0%, #f0e7fc 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        /* Feminine but professional decorative elements */
+        .decor-circle {
+            position: fixed;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 184, 216, 0.3) 0%, rgba(200, 162, 255, 0.2) 100%);
+            bottom: -100px;
+            right: -100px;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .decor-circle-2 {
+            position: fixed;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(162, 200, 255, 0.25) 0%, rgba(230, 162, 255, 0.15) 100%);
+            top: -50px;
+            left: -50px;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .decor-dots {
+            position: fixed;
+            top: 20%;
+            right: 5%;
+            opacity: 0.4;
+            color: #b692d9;
+            font-size: 24px;
+            letter-spacing: 8px;
+            transform: rotate(15deg);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 42px;
+            box-shadow: 0 25px 50px -12px rgba(146, 102, 182, 0.25), 0 0 0 1px rgba(255, 255, 255, 0.6) inset;
+            padding: 40px;
+            position: relative;
+            z-index: 10;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            transition: all 0.3s ease;
+        }
+
+        /* Creator signature - IT Girl with 2 years experience */
+        .creator-badge {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 32px;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 100px;
+            padding: 8px 18px 8px 8px;
+            width: fit-content;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 4px 12px rgba(197, 148, 232, 0.15);
+        }
+
+        .avatar {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, #c59be8, #f4b8d4);
+            border-radius: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 22px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+        }
+
+        .creator-info h4 {
+            font-size: 15px;
+            font-weight: 600;
+            color: #3a2b4b;
+            letter-spacing: -0.2px;
+        }
+
+        .creator-info p {
+            font-size: 13px;
+            color: #6f5a84;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            margin-top: 2px;
+        }
+
+        .creator-info p i {
+            color: #b284d6;
+            font-size: 12px;
+        }
+
+        .xp-badge {
+            background: #e3d0ff;
+            padding: 2px 10px;
+            border-radius: 50px;
+            font-size: 11px;
+            font-weight: 600;
+            color: #562e7a;
+            margin-left: 8px;
+            letter-spacing: 0.2px;
+        }
+
+        h1 {
+            font-family: "Playfair Display", serif;
+            font-size: 42px;
+            font-weight: 500;
+            background: linear-gradient(145deg, #3e2c52, #7d539b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 12px;
+            letter-spacing: -1px;
+        }
+
+        .subhead {
+            font-size: 16px;
+            color: #5f4b70;
+            margin-bottom: 40px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .subhead i {
+            color: #b692d9;
+        }
+
+        .subhead span {
+            background: rgba(230, 210, 255, 0.5);
+            padding: 4px 14px;
+            border-radius: 100px;
+            font-size: 14px;
+            border: 1px solid white;
+        }
+
+        /* Lessons tabs / filter */
+        .lessons-filter {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 32px;
+        }
+
+        .lesson-tab {
+            background: rgba(255, 255, 255, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            padding: 12px 24px;
+            border-radius: 40px;
+            font-weight: 500;
+            color: #4a385c;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            backdrop-filter: blur(4px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.02);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .lesson-tab i {
+            color: #b27fd0;
+            font-size: 16px;
+        }
+
+        .lesson-tab:hover, .lesson-tab.active {
+            background: white;
+            border-color: #d6b3ff;
+            box-shadow: 0 12px 24px -12px #c9adff;
+            transform: translateY(-2px);
+            color: #361f4a;
+        }
+
+        .lesson-tab.active {
+            background: #ffffff;
+            border-color: #c78aff;
+            font-weight: 600;
+        }
+
+        /* Test card area */
+        .test-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 22px;
+            margin-bottom: 40px;
+        }
+
+        .test-card {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(8px);
+            border-radius: 28px;
+            padding: 24px 20px;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 15px 30px -15px rgba(148, 102, 179, 0.2);
+            transition: all 0.25s ease;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .test-card:hover {
+            background: rgba(255, 255, 255, 0.9);
+            border-color: #e2c7ff;
+            transform: scale(1.02) translateY(-6px);
+            box-shadow: 0 25px 35px -18px #bba0dc;
+        }
+
+        .card-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(145deg, #f3e5ff, #ffffff);
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            color: #835fa8;
+            border: 1px solid white;
+        }
+
+        .card-title {
+            font-weight: 700;
+            font-size: 20px;
+            color: #2a1b38;
+            letter-spacing: -0.3px;
+        }
+
+        .card-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #6e5590;
+            font-size: 14px;
+        }
+
+        .card-meta span i {
+            margin-right: 4px;
+            color: #ba9bd6;
+        }
+
+        .difficulty {
+            background: #e7d7fd;
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #572e82;
+        }
+
+        /* Selected test area */
+        .selected-test-area {
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 32px;
+            padding: 30px;
+            margin-top: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+        }
+
+        .test-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+
+        .test-header h2 {
+            font-size: 28px;
+            font-weight: 600;
+            color: #2f1e3f;
+            font-family: "Playfair Display", serif;
+        }
+
+        .question-counter {
+            margin-left: auto;
+            background: #ece3ff;
+            padding: 8px 20px;
+            border-radius: 60px;
+            font-weight: 500;
+            color: #4e3470;
+            border: 1px solid #ffffff;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.02);
+        }
+
+        .question-box {
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 24px;
+            padding: 28px;
+            border: 1px solid #ffffff;
+            margin-bottom: 28px;
+            box-shadow: inset 0 2px 4px rgba(255,255,255,0.8), 0 6px 12px rgba(189, 153, 219, 0.1);
+        }
+
+        .question-text {
+            font-size: 22px;
+            font-weight: 500;
+            margin-bottom: 32px;
+            color: #302041;
+            line-height: 1.4;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .option-item {
+            background: rgba(255,255,255,0.5);
+            border-radius: 40px;
+            padding: 16px 24px;
+            border: 1px solid rgba(255,255,255,0.9);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .option-item:hover {
+            background: rgba(255, 255, 255, 0.9);
+            border-color: #ceb0f0;
+            box-shadow: 0 5px 15px rgba(191, 141, 255, 0.15);
+        }
+
+        .option-item.selected {
+            background: linear-gradient(145deg, #f3e9ff, #ffffff);
+            border: 2px solid #b284d6;
+            box-shadow: 0 8px 18px -8px #c29ce6;
+        }
+
+        .option-marker {
+            width: 28px;
+            height: 28px;
+            border-radius: 30px;
+            background: white;
+            border: 1px solid #d7c0f0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 600;
+            color: #623f88;
+        }
+
+        .option-item.selected .option-marker {
+            background: #a573cd;
+            border-color: #a573cd;
+            color: white;
+        }
+
+        .test-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+        }
+
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.7);
+            border: 1px solid white;
+            padding: 14px 32px;
+            border-radius: 60px;
+            font-weight: 600;
+            color: #3e2b4f;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+            backdrop-filter: blur(4px);
+        }
+
+        .nav-btn:hover:not(:disabled) {
+            background: white;
+            border-color: #cfb1f3;
+            color: #2c1a3d;
+            box-shadow: 0 12px 24px -16px #bba3d9;
+            transform: translateY(-2px);
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .submit-btn {
+            background: linear-gradient(145deg, #b692d9, #9d71c2);
+            border: none;
+            padding: 14px 38px;
+            border-radius: 60px;
+            font-weight: 600;
+            color: white;
+            box-shadow: 0 12px 22px -12px #b27fd0;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1px solid rgba(255,255,255,0.3);
+            letter-spacing: 0.3px;
+        }
+
+        .submit-btn:hover {
+            background: linear-gradient(145deg, #c3a3e2, #b183d6);
+            transform: scale(1.02) translateY(-3px);
+            box-shadow: 0 20px 28px -12px #c29be2;
+        }
+
+        .footer-note {
+            margin-top: 30px;
+            text-align: center;
+            color: #8a71a3;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        .footer-note i {
+            color: #c9a9ef;
+            margin: 0 4px;
+        }
+
+        .made-by {
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 100px;
+            padding: 8px 24px;
+            border: 1px solid rgba(255, 215, 245, 0.8);
+            font-weight: 500;
+        }
+
+        .result-message {
+            background: #f2e8ff;
+            border-radius: 28px;
+            padding: 24px;
+            text-align: center;
+            border: 2px solid white;
+            font-size: 18px;
+            color: #482d62;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="decor-circle"></div>
+    <div class="decor-circle-2"></div>
+    <div class="decor-dots">✦ ✦ ✦ ✦ ✦</div>
+
+    <div class="container">
+        <!-- Creator badge - clearly showing it's a girl with 2 years in IT -->
+        <div class="creator-badge">
+            <div class="avatar">
+                <i class="fas fa-code"></i>
+            </div>
+            <div class="creator-info">
+                <h4>Madina Rakhimova <span class="xp-badge">2 yil IT</span></h4>
+                <p><i class="fas fa-star"></i> Senior dasturchi (2 yil) <i class="fas fa-verified" style="color:#9d71c2;"></i> </p>
+            </div>
+        </div>
+
+        <h1>Darslardan test</h1>
+        <div class="subhead">
+            <i class="fas fa-sparkles"></i> 
+            <span>IT sohasida 2 yil</span> tajribam bilan tayyorlagan testlarim
+            <i class="fas fa-heart" style="color: #f2a0c0;"></i>
+        </div>
+
+        <!-- Lesson filter tabs -->
+        <div class="lessons-filter" id="lessonFilter">
+            <div class="lesson-tab active" data-lesson="all"><i class="fas fa-layer-group"></i> Barchasi</div>
+            <div class="lesson-tab" data-lesson="frontend"><i class="fab fa-js"></i> Frontend</div>
+            <div class="lesson-tab" data-lesson="backend"><i class="fas fa-server"></i> Backend</div>
+            <div class="lesson-tab" data-lesson="algo"><i class="fas fa-diagram-project"></i> Algoritmlar</div>
+            <div class="lesson-tab" data-lesson="ux"><i class="fas fa-paint-brush"></i> UX/UI</div>
+        </div>
+
+        <!-- Test cards grid -->
+        <div class="test-grid" id="testGrid"></div>
+
+        <!-- Selected test area (active test) -->
+        <div class="selected-test-area" id="selectedTestArea" style="display: none;">
+            <div class="test-header">
+                <h2 id="selectedTestTitle">Frontend asoslari</h2>
+                <div class="question-counter" id="questionCounter">1/5</div>
+            </div>
+            <div id="questionContainer"></div>
+            <div class="test-actions">
+                <button class="nav-btn" id="prevBtn"><i class="fas fa-arrow-left"></i> Oldingi</button>
+                <button class="nav-btn" id="nextBtn">Keyingi <i class="fas fa-arrow-right"></i></button>
+                <button class="submit-btn" id="submitTestBtn">Testni yakunlash <i class="fas fa-check-circle"></i></button>
+            </div>
+            <div id="resultContainer" class="result-message hidden"></div>
+        </div>
+
+        <div class="footer-note">
+            <span class="made-by"><i class="fas fa-laptop-code"></i> Madina dev • 2 yillik tajriba</span>
+            <span><i class="fas fa-heart"></i> 24 ta test • 150+ qatnashuvchi</span>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // ---------- MOCK TESTS DATA (in real app, would be from backend) ----------
+            const tests = [
+                { id: 1, title: "HTML/CSS asoslari", icon: "fa-brands fa-html5", lesson: "frontend", difficulty: "Boshlang'ich", questionsCount: 4, color: "#e58b8b" },
+                { id: 2, title: "JavaScript DOM", icon: "fa-brands fa-js", lesson: "frontend", difficulty: "O'rta", questionsCount: 5, color: "#dbb278" },
+                { id: 3, title: "React hooks", icon: "fa-brands fa-react", lesson: "frontend", difficulty: "Ilg'or", questionsCount: 5, color: "#9bb6e0" },
+                { id: 4, title: "Node.js API", icon: "fa-brands fa-node", lesson: "backend", difficulty: "O'rta", questionsCount: 4, color: "#a3c9a8" },
+                { id: 5, title: "Ma'lumotlar tuzilmasi", icon: "fas fa-sitemap", lesson: "algo", difficulty: "Qiyin", questionsCount: 5, color: "#c9a5e0" },
+                { id: 6, title: "Figma design", icon: "fa-brands fa-figma", lesson: "ux", difficulty: "Boshlang'ich", questionsCount: 3, color: "#f2a7be" },
+            ];
+
+            // Detailed test questions (mocked)
+            const testQuestions = {
+                1: [ // HTML/CSS asoslari
+                    { question: "HTML nimaning qisqartmasi?", options: ["Hyper Text Markup Language", "High Tech Modern Language", "Hyper Transfer Markup Language", "Home Tool Markup Language"], correct: 0 },
+                    { question: "Qaysi teg sarlavha uchun ishlatiladi?", options: ["<head>", "<h1>", "<header>", "<heading>"], correct: 1 },
+                    { question: "CSS da class qanday tanlanadi?", options: ["#name", ".name", "name", "-> name"], correct: 1 },
+                    { question: "Qaysi atribut rasm manzilini ko'rsatadi?", options: ["href", "src", "link", "alt"], correct: 1 }
+                ],
+                2: [ // JavaScript DOM
+                    { question: "DOM da elementni ID orqali tanlash uchun qaysi metod ishlatiladi?", options: ["querySelector", "getElementById", "getElementsByClassName", "getElementByTag"], correct: 1 },
+                    { question: "Qaysi metod konsolga chiqaradi?", options: ["console.log()", "print()", "log.console()", "echo()"], correct: 0 },
+                    { question: "JavaScript qanday ma'lumot turiga ega EMAS?", options: ["string", "number", "float", "boolean"], correct: 2 },
+                    { question: "innerHTML vs textContent farqi?", options: ["innerHTML HTML teglarini qabul qiladi", "textContent tezroq", "farqi yo'q", "innerHTML faqat matn"], correct: 0 },
+                    { question: "Event listener qo'shish metodi?", options: ["addEventListener", "attachEvent", "listenEvent", "onEvent"], correct: 0 }
+                ],
+                3: [ // React hooks
+                    { question: "Qaysi hook state saqlash uchun?", options: ["useEffect", "useState", "useContext", "useReducer"], correct: 1 },
+                    { question: "useEffect qachon ishlaydi?", options: ["Renderdan keyin", "Renderdan oldin", "Faqat bir marta", "Hech qachon"], correct: 0 },
+                    { question: "React komponentlari ...", options: ["funksiya yoki class", "faqat class", "faqat funksiya", "object"], correct: 0 },
+                    { question: "Props nima?", options: ["parametrlar", "state", "hook", "komponent"], correct: 0 },
+                    { question: "JSX ni brauzer tushunadimi?", options: ["Ha", "Yo'q, Babel bilan transpile qilinadi", "Faqat React 18 da", "Faqat developmentda"], correct: 1 }
+                ],
+                4: [ // Node.js API
+                    { question: "Node.js qaysi dvigateldan foydalanadi?", options: ["V8", "SpiderMonkey", "JavaScriptCore", "Chakra"], correct: 0 },
+                    { question: "Express.js nima?", options: ["framework", "database", "template", "compiler"], correct: 0 },
+                    { question: "req.params nima?", options: ["URL parametrlari", "query string", "body", "headers"], correct: 0 },
+                    { question: "res.json() nima qiladi?", options: ["JSON javob yuboradi", "render qiladi", "redirect", "error"], correct: 0 }
+                ],
+                5: [ // Data structures
+                    { question: "Stack qanday tartibda ishlaydi?", options: ["LIFO", "FIFO", "LILO", "FILO"], correct: 0 },
+                    { question: "Massiv elementiga murojaat ...", options: ["index orqali", "kalit orqali", "tartib raqam", "nom orqali"], correct: 0 },
+                    { question: "Queue da birinchi qo'shilgan element ...", options: ["birinchi chiqadi", "oxirgi chiqadi", "o'rtada", "hech qachon"], correct: 0 },
+                    { question: "Linked List har bir elementi ...", options: ["key-value", "tugun (node)", "array", "object"], correct: 1 },
+                    { question: "Hash Table da ma'lumot saqlash uchun ...", options: ["hash funksiya", "index", "kalit", "value"], correct: 0 }
+                ],
+                6: [ // Figma design
+                    { question: "Figma qanday ilova?", options: ["dizayn", "kod", "ma'lumotlar bazasi", "test"], correct: 0 },
+                    { question: "Auto layout nima?", options: ["avtomatik joylashuv", "rang tanlash", "iconka", "plugin"], correct: 0 },
+                    { question: "Komponent nima uchun kerak?", options: ["qayta ishlatish", "animatsiya", "eksport", "kod yozish"], correct: 0 }
+                ]
+            };
+
+            // ---------- STATE ----------
+            let selectedLesson = "all";
+            let currentTestId = null; // id of selected test
+            let currentQuestionIndex = 0;
+            let userAnswers = {}; // { testId_questionIndex: selectedOptionIndex }
+            let testCompleted = false;
+
+            const testGridEl = document.getElementById('testGrid');
+            const selectedAreaEl = document.getElementById('selectedTestArea');
+            const selectedTestTitleEl = document.getElementById('selectedTestTitle');
+            const questionCounterEl = document.getElementById('questionCounter');
+            const questionContainerEl = document.getElementById('questionContainer');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const submitBtn = document.getElementById('submitTestBtn');
+            const resultContainer = document.getElementById('resultContainer');
+
+            // Helper to get filtered tests
+            function getFilteredTests() {
+                if (selectedLesson === "all") return tests;
+                return tests.filter(t => t.lesson === selectedLesson);
+            }
+
+            // Render test cards
+            function renderTestCards() {
+                const filtered = getFilteredTests();
+                let html = '';
+                filtered.forEach(test => {
+                    html += `
+                        <div class="test-card" data-test-id="${test.id}">
+                            <div class="card-icon" style="color: ${test.color}"><i class="fas ${test.icon}"></i></div>
+                            <div class="card-title">${test.title}</div>
+                            <div class="card-meta">
+                                <span><i class="far fa-clock"></i> ${test.questionsCount} ta savol</span>
+                                <span class="difficulty">${test.difficulty}</span>
+                            </div>
+                        </div>
+                    `;
+                });
+                testGridEl.innerHTML = html;
+
+                // Attach click event to each card
+                document.querySelectorAll('.test-card').forEach(card => {
+                    card.addEventListener('click', (e) => {
+                        const testId = parseInt(card.dataset.testId);
+                        selectTest(testId);
+                    });
+                });
+            }
+
+            // Select a test
+            function selectTest(testId) {
+                currentTestId = testId;
+                currentQuestionIndex = 0;
+                // reset any previous completion flag
+                testCompleted = false;
+                resultContainer.classList.add('hidden');
+                // clear previous user answers for this test? keep if you want, but we'll start fresh
+                // optionally keep for revisit: we can reset answers here, but we can also keep existing answers for test.
+                // For simplicity, we reset answers when selecting new test:
+                userAnswers = {}; 
+                
+                const test = tests.find(t => t.id === testId);
+                if (test) {
+                    selectedTestTitleEl.innerText = test.title;
+                }
+                selectedAreaEl.style.display = 'block';
+                renderQuestionForCurrentTest();
+            }
+
+            // Render current question
+            function renderQuestionForCurrentTest() {
+                if (!currentTestId) return;
+                const questions = testQuestions[currentTestId];
+                if (!questions || questions.length === 0) return;
+
+                const q = questions[currentQuestionIndex];
+                const total = questions.length;
+                questionCounterEl.innerText = `${currentQuestionIndex+1}/${total}`;
+
+                const answerKey = `${currentTestId}_${currentQuestionIndex}`;
+                const selectedIdx = userAnswers[answerKey] !== undefined ? userAnswers[answerKey] : -1;
+
+                let optionsHtml = '';
+                q.options.forEach((opt, idx) => {
+                    const isSelected = (selectedIdx === idx);
+                    const selectedClass = isSelected ? 'selected' : '';
+                    optionsHtml += `
+                        <div class="option-item ${selectedClass}" data-opt-index="${idx}">
+                            <span class="option-marker">${String.fromCharCode(65 + idx)}</span>
+                            <span>${opt}</span>
+                        </div>
+                    `;
+                });
+
+                questionContainerEl.innerHTML = `
+                    <div class="question-box">
+                        <div class="question-text">${q.question}</div>
+                        <div class="options" id="optionsList">
+                            ${optionsHtml}
+                        </div>
+                    </div>
+                `;
+
+                // Attach click listeners to options
+                document.querySelectorAll('.option-item').forEach(optEl => {
+                    optEl.addEventListener('click', (e) => {
+                        const idx = parseInt(optEl.dataset.optIndex);
+                        // Save answer
+                        userAnswers[`${currentTestId}_${currentQuestionIndex}`] = idx;
+                        // Re-render to show selected (update UI)
+                        renderQuestionForCurrentTest(); 
+                    });
+                });
+
+                // update nav buttons
+                updateNavButtons();
+            }
+
+            function updateNavButtons() {
+                if (!currentTestId) return;
+                const questions = testQuestions[currentTestId];
+                if (!questions) return;
+                prevBtn.disabled = currentQuestionIndex === 0;
+                nextBtn.disabled = currentQuestionIndex === questions.length - 1;
+            }
+
+            // Event listeners for next/prev
+            prevBtn.addEventListener('click', () => {
+                if (currentTestId && currentQuestionIndex > 0) {
+                    currentQuestionIndex--;
+                    renderQuestionForCurrentTest();
+                }
+            });
+
+            nextBtn.addEventListener('click', () => {
+                if (currentTestId) {
+                    const questions = testQuestions[currentTestId];
+                    if (questions && currentQuestionIndex < questions.length - 1) {
+                        currentQuestionIndex++;
+                        renderQuestionForCurrentTest();
+                    }
+                }
+            });
+
+            // Submit test
+            submitBtn.addEventListener('click', () => {
+                if (!currentTestId) return;
+                const questions = testQuestions[currentTestId];
+                if (!questions) return;
+
+                // Calculate result
+                let correctCount = 0;
+                questions.forEach((q, idx) => {
+                    const answerKey = `${currentTestId}_${idx}`;
+                    const userAns = userAnswers[answerKey];
+                    if (userAns !== undefined && userAns === q.correct) {
+                        correctCount++;
+                    }
+                });
+
+                const total = questions.length;
+                const percent = (correctCount / total * 100).toFixed(0);
+                const icon = percent >= 80 ? '🌟🌟' : (percent >= 50 ? '⭐️' : '🌱');
+                
+                resultContainer.classList.remove('hidden');
+                resultContainer.innerHTML = `
+                    <i class="fas fa-circle-check" style="font-size:32px;color:#b486da; margin-bottom:10px;"></i>
+                    <div style="font-weight:600; font-size:24px;">${correctCount}/${total} to'g'ri</div>
+                    <div style="background:#f2e5ff; border-radius:60px; padding:12px; margin:20px 0; font-weight:500;">${icon} ${percent}%</div>
+                    <p style="font-size:16px;">${percent >= 80 ? 'Ajoyib! 🎉' : (percent >= 50 ? 'Yaxshi, biroz takrorlang' : 'Qaytadan urunish kerak' )}</p>
+                `;
+                testCompleted = true;
+            });
+
+            // Filter tabs click
+            document.querySelectorAll('.lesson-tab').forEach(tab => {
+                tab.addEventListener('click', (e) => {
+                    document.querySelectorAll('.lesson-tab').forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+                    selectedLesson = tab.dataset.lesson;
+                    renderTestCards();
+                    // Optionally hide selected area
+                    selectedAreaEl.style.display = 'none';
+                    currentTestId = null;
+                });
+            });
+
+            // Initial render
+            renderTestCards();
+
+            // For demo, auto-select first test? no, let user choose. But we can prepopulate with a click on first card? optional.
+            // Just to make it look alive, maybe simulate a click after a tiny delay? 
+            // but i'd rather let user explore. But if you want to show something, uncomment:
+            setTimeout(() => {
+                if (tests.length > 0) {
+                    // optionally select first test for demo? but we will not to keep it clean.
+                    // However the selected area is hidden until click.
+                }
+            }, 100);
+        })();
+    </script>
+</body>
+</html>

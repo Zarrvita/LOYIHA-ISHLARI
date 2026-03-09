@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kitobxona | PDF kitoblar bilan</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root{
+  --bg-dark: #0a0c10;
+  --text-dark: #e5e9f0;
+  --card-dark: rgba(30, 35, 45, 0.7);
+  --border-dark: rgba(100, 110, 130, 0.3);
+  --primary: #6c5ce7;
+  --primary-hover: #8075e8;
+  --danger: #ff6b6b;
+  --success: #51cf66;
+  --warning: #fcc419;
+  
+  --bg-light: #f8f9fa;
+  --text-light: #212529;
+  --card-light: rgba(255, 255, 255, 0.9);
+  --border-light: #dee2e6;
+}
+
+.light{
+  --bg-dark: #f8f9fa;
+  --text-dark: #212529;
+  --card-dark: rgba(255, 255, 255, 0.95);
+  --border-dark: #dee2e6;
+}
+
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  transition: background-color 0.3s, color 0.2s, transform 0.2s;
+}
+
+body{
+  font-family: 'Inter', sans-serif;
+  color: var(--text-dark);
+  min-height: 100vh;
+  background: 
+    linear-gradient(135deg, rgba(10, 12, 16, 0.85), rgba(30, 35, 45, 0.85)),
+    url("https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?q=80&w=2070")
+    center/cover fixed;
+  line-height: 1.6;
+}
+
+/* TOP BAR */
+.topbar{
+  position: fixed;
+  top: 20px;
+  right: 30px;
+  z-index: 1000;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.topbar button{
+  padding: 10px 18px;
+  border: none;
+  border-radius: 30px;
+  background: var(--card-dark);
+  color: var(--text-dark);
+  backdrop-filter: blur(12px);
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 14px;
+  border: 1px solid var(--border-dark);
+  transition: all 0.3s ease;
+}
+
+.topbar button:hover{
+  background: var(--primary);
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(108, 92, 231, 0.3);
+}
+
+/* LOGIN */
+#login{
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.login-box{
+  width: 100%;
+  max-width: 400px;
+  padding: 40px 35px;
+  background: var(--card-dark);
+  backdrop-filter: blur(20px);
+  border-radius: 24px;
+  border: 1px solid var(--border-dark);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  animation: slideUp 0.5s ease;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.login-box h2{
+  text-align: center;
+  margin-bottom: 25px;
+  font-size: 28px;
+  font-weight: 600;
+  background: linear-gradient(135deg, #fff, var(--primary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.login-box input{
+  width: 100%;
+  padding: 14px;
+  margin: 10px 0;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-dark);
+  color: var(--text-dark);
+  font-size: 15px;
+}
+
+.login-box input:focus{
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.1);
+}
+
+.login-box button{
+  width: 100%;
+  padding: 14px;
+  margin: 15px 0 5px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-hover));
+  color: white;
+  font-weight: 600;
+  font-size: 16px;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.login-box button:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 5px 20px rgba(108, 92, 231, 0.4);
+}
+
+/* APP */
+#app{
+  display: none;
+  padding-top: 90px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+header{
+  text-align: center;
+  padding: 0 20px 20px;
+}
+
+header h1{
+  font-size: 42px;
+  font-weight: 700;
+  background: linear-gradient(135deg, #fff, var(--primary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 10px;
+}
+
+header p{
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 16px;
+}
+
+/* STATS */
+.stats{
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  padding: 20px;
+  flex-wrap: wrap;
+}
+
+.stat-card{
+  background: var(--card-dark);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border-dark);
+  border-radius: 16px;
+  padding: 15px 25px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.stat-card:hover{
+  transform: translateY(-3px);
+  border-color: var(--primary);
+}
+
+.stat-icon{
+  font-size: 28px;
+}
+
+.stat-info h3{
+  font-size: 14px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.stat-info p{
+  font-size: 24px;
+  font-weight: 700;
+}
+
+/* PDF UPLOAD SECTION */
+.pdf-upload-section{
+  background: var(--card-dark);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border-dark);
+  border-radius: 20px;
+  padding: 25px;
+  margin: 20px;
+}
+
+.pdf-upload-section h3{
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.upload-area{
+  border: 2px dashed var(--border-dark);
+  border-radius: 16px;
+  padding: 40px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.upload-area:hover{
+  border-color: var(--primary);
+  background: rgba(108, 92, 231, 0.1);
+}
+
+.upload-area i{
+  font-size: 48px;
+  color: var(--primary);
+  margin-bottom: 15px;
+  display: block;
+}
+
+.upload-area p{
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.upload-area small{
+  display: block;
+  margin-top: 10px;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 12px;
+}
+
+/* CONTROLS */
+.controls{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  justify-content: center;
+  padding: 20px;
+  margin: 0 20px;
+}
+
+.controls input, .controls select{
+  padding: 14px 20px;
+  border-radius: 30px;
+  border: 1px solid var(--border-dark);
+  background: var(--card-dark);
+  color: var(--text-dark);
+  backdrop-filter: blur(12px);
+  font-size: 15px;
+  min-width: 250px;
+  flex: 1;
+  max-width: 350px;
+}
+
+.controls input:focus, .controls select:focus{
+  outline: none;
+  border-color: var(--primary);
+}
+
+.controls input::placeholder{
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* BOOK GRID */
+.books{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 25px;
+  padding: 30px;
+}
+
+.book{
+  background: var(--card-dark);
+  border: 1px solid var(--border-dark);
+  border-radius: 24px;
+  padding: 25px;
+  backdrop-filter: blur(16px);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.book::before{
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--primary), var(--primary-hover));
+  transform: scaleX(0);
+  transition: transform 0.3s;
+}
+
+.book:hover{
+  transform: translateY(-8px);
+  box-shadow: 0 20px 30px rgba(0, 0, 0, 0.3);
+}
+
+.book:hover::before{
+  transform: scaleX(1);
+}
+
+.book.has-pdf{
+  border-left: 4px solid var(--success);
+}
+
+.book h4{
+  margin: 0 0 12px;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text-dark);
+  padding-right: 30px;
+}
+
+.book p{
+  margin: 8px 0;
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.7);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pdf-badge{
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: var(--success);
+  color: white;
+  padding: 4px 8px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.book-actions{
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.book:hover .book-actions{
+  opacity: 1;
+}
+
+.book-actions button{
+  padding: 8px 12px;
+  border: none;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-dark);
+  cursor: pointer;
+  font-size: 13px;
+  transition: all 0.2s;
+  flex: 1;
+}
+
+.book-actions button:hover{
+  background: var(--danger);
+  color: white;
+}
+
+.book-actions button.pdf-btn:hover{
+  background: var(--success);
+}
+
+.book-actions button.edit:hover{
+  background: var(--primary);
+}
+
+/* PDF VIEWER MODAL */
+#pdfViewerModal{
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.95);
+  backdrop-filter: blur(8px);
+  justify-content: center;
+  align-items: center;
+  z-index: 3000;
+  animation: fadeIn 0.3s;
+}
+
+.pdf-viewer-box{
+  width: 95%;
+  height: 95vh;
+  background: var(--card-dark);
+  border-radius: 28px;
+  border: 1px solid var(--border-dark);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.pdf-header{
+  padding: 15px 25px;
+  background: rgba(0, 0, 0, 0.3);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border-dark);
+}
+
+.pdf-header h3{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pdf-controls{
+  display: flex;
+  gap: 10px;
+}
+
+.pdf-controls button{
+  padding: 8px 15px;
+  border: none;
+  border-radius: 8px;
+  background: var(--card-dark);
+  color: var(--text-dark);
+  cursor: pointer;
+  border: 1px solid var(--border-dark);
+  transition: all 0.2s;
+}
+
+.pdf-controls button:hover{
+  background: var(--primary);
+  color: white;
+}
+
+.pdf-container{
+  flex: 1;
+  overflow: auto;
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.pdf-container iframe{
+  width: 100%;
+  height: 100%;
+  border: none;
+  border-radius: 12px;
+}
+
+/* ADD/EDIT MODAL */
+#modal, #editModal{
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(8px);
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+  animation: fadeIn 0.3s;
+}
+
+@keyframes fadeIn{
+  from{opacity: 0;}
+  to{opacity: 1;}
+}
+
+.modal-box{
+  background: var(--card-dark);
+  backdrop-filter: blur(20px);
+  padding: 35px;
+  border-radius: 28px;
+  width: 90%;
+  max-width: 450px;
+  border: 1px solid var(--border-dark);
+  animation: modalSlide 0.3s;
+}
+
+@keyframes modalSlide{
+  from{
+    opacity: 0;
+    transform: scale(0.9) translateY(20px);
+  }
+  to{
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.modal-box h3{
+  margin-bottom: 25px;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.modal-box input, .modal-box select{
+  width: 100%;
+  padding: 14px;
+  margin: 10px 0;
+  border: 1px solid var(--border-dark);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-dark);
+  font-size: 15px;
+}
+
+.modal-box input:focus, .modal-box select:focus{
+  outline: none;
+  border-color: var(--primary);
+}
+
+.modal-box .file-input{
+  position: relative;
+  margin: 15px 0;
+}
+
+.modal-box .file-input input{
+  opacity: 0;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+.modal-box .file-label{
+  padding: 14px;
+  border: 2px dashed var(--border-dark);
+  border-radius: 12px;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.7);
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.modal-box .file-label:hover{
+  border-color: var(--primary);
+  background: rgba(108, 92, 231, 0.1);
+}
+
+.modal-buttons{
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.modal-box button{
+  flex: 1;
+  padding: 14px;
+  border: none;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.modal-box button.primary{
+  background: linear-gradient(135deg, var(--primary), var(--primary-hover));
+  color: white;
+}
+
+.modal-box button.secondary{
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-dark);
+}
+
+.modal-box button:hover{
+  transform: translateY(-2px);
+}
+
+/* NOTIFICATION */
+#notification{
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  padding: 15px 25px;
+  background: var(--success);
+  color: white;
+  border-radius: 12px;
+  font-weight: 500;
+  transform: translateX(400px);
+  transition: transform 0.3s;
+  z-index: 4000;
+}
+
+#notification.show{
+  transform: translateX(0);
+}
+
+#notification.error{
+  background: var(--danger);
+}
+
+#notification.warning{
+  background: var(--warning);
+}
+
+/* LOADING */
+.loading{
+  text-align: center;
+  padding: 50px;
+  font-size: 18px;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* NO RESULTS */
+.no-results{
+  text-align: center;
+  padding: 50px;
+  grid-column: 1 / -1;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 16px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px){
+  .topbar{
+    top: 10px;
+    right: 10px;
+    left: 10px;
+    justify-content: center;
+  }
+  
+  header h1{
+    font-size: 32px;
+  }
+  
+  .books{
+    padding: 15px;
+    gap: 15px;
+  }
+  
+  .modal-box{
+    width: 95%;
+    padding: 25px;
+  }
+  
+  .stats{
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .stat-card{
+    width: 100%;
+    max-width: 300px;
+  }
+  
+  .pdf-viewer-box{
+    width: 100%;
+    height: 100vh;
+    border-radius: 0;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <button onclick="toggleTheme()" id="themeBtn">🌙 Dark</button>
+  <button onclick="togglePdfUpload()" id="uploadToggleBtn">📤 PDF yuklash</button>
+  <button onclick="openModal()" id="addBookBtn">➕ Kitob qo‘shish</button>
+</div>
+
+<!-- LOGIN -->
+<div id="login">
+  <div class="login-box">
+    <h2>📚 Kitobxonaga xush kelibsiz</h2>
+    <input id="username" placeholder="Ismingiz (ixtiyoriy)">
+    <input type="password" id="password" placeholder="Parol (ixtiyoriy)">
+    <button onclick="enter()">Kirish</button>
+    <p style="text-align: center; margin-top: 15px; opacity: 0.7; font-size: 14px;">
+      Demo: istalgan ma'lumot bilan kiring
+    </p>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app">
+<header>
+  <h1>📚 PDF Kitobxona</h1>
+  <p>10 000+ kitoblar, PDF formatda yuklash va o'qish imkoniyati</p>
+</header>
+
+<!-- Statistika -->
+<div class="stats">
+  <div class="stat-card" onclick="filterByType('all')">
+    <span class="stat-icon">📚</span>
+    <div class="stat-info">
+      <h3>Jami kitoblar</h3>
+      <p id="totalBooks">0</p>
+    </div>
+  </div>
+  <div class="stat-card" onclick="filterByType('pdf')">
+    <span class="stat-icon">📕</span>
+    <div class="stat-info">
+      <h3>PDF kitoblar</h3>
+      <p id="totalPdfBooks">0</p>
+    </div>
+  </div>
+  <div class="stat-card" onclick="filterByType('author')">
+    <span class="stat-icon">✍️</span>
+    <div class="stat-info">
+      <h3>Mualliflar</h3>
+      <p id="totalAuthors">0</p>
+    </div>
+  </div>
+</div>
+
+<!-- PDF Yuklash qismi (yashirin) -->
+<div id="pdfUploadSection" class="pdf-upload-section" style="display: none;">
+  <h3><span>📤</span> PDF kitob yuklash</h3>
+  <div class="upload-area" onclick="document.getElementById('pdfFileInput').click()">
+    <i>📄</i>
+    <p>PDF faylni tanlang yoki bu yerga tashlang</p>
+    <small>Faqat PDF format (maks: 50MB)</small>
+    <input type="file" id="pdfFileInput" accept=".pdf" style="display: none;" onchange="handlePdfUpload(event)">
+  </div>
+  <div id="uploadProgress" style="display: none; margin-top: 15px;">
+    <progress value="0" max="100" style="width: 100%; height: 10px; border-radius: 5px;"></progress>
+    <p style="text-align: center; margin-top: 5px; font-size: 14px;">Yuklanmoqda... <span id="progressPercent">0%</span></p>
+  </div>
+</div>
+
+<!-- Qidiruv va filtr -->
+<div class="controls">
+  <input id="search" placeholder="🔍 Kitob nomi yoki muallif bo‘yicha qidirish..." oninput="render()">
+  <select id="filter" onchange="render()">
+    <option value="">Barcha janrlar</option>
+    <option>Roman</option>
+    <option>Qissa</option>
+    <option>Doston</option>
+    <option>Fantastika</option>
+    <option>Falsafa</option>
+    <option>She'riyat</option>
+    <option>Drama</option>
+    <option>Ilmiy</option>
+  </select>
+  <select id="sort" onchange="render()">
+    <option value="name">Nomi bo‘yicha</option>
+    <option value="author">Muallif bo‘yicha</option>
+    <option value="pdf">PDF borlar</option>
+  </select>
+</div>
+
+<!-- Kitoblar grid -->
+<div class="books" id="books">
+  <div class="loading">Kitoblar yuklanmoqda...</div>
+</div>
+</div>
+
+<!-- Qo'shish modali -->
+<div id="modal">
+  <div class="modal-box">
+    <h3>📖 Yangi kitob qo‘shish</h3>
+    <input id="name" placeholder="Kitob nomi">
+    <input id="author" placeholder="Muallif">
+    <input id="genre" placeholder="Janr">
+    <div class="file-input">
+      <input type="file" id="modalPdfFile" accept=".pdf" onchange="updateFileName(this)">
+      <div class="file-label" id="fileLabel">📎 PDF fayl tanlash (ixtiyoriy)</div>
+    </div>
+    <div class="modal-buttons">
+      <button class="primary" onclick="addBook()">Saqlash</button>
+      <button class="secondary" onclick="closeModal()">Bekor qilish</button>
+    </div>
+  </div>
+</div>
+
+<!-- Tahrirlash modali -->
+<div id="editModal">
+  <div class="modal-box">
+    <h3>✏️ Kitobni tahrirlash</h3>
+    <input id="editName" placeholder="Kitob nomi">
+    <input id="editAuthor" placeholder="Muallif">
+    <input id="editGenre" placeholder="Janr">
+    <div class="file-input">
+      <input type="file" id="editPdfFile" accept=".pdf" onchange="updateEditFileName(this)">
+      <div class="file-label" id="editFileLabel">📎 Yangi PDF fayl tanlash</div>
+    </div>
+    <div class="modal-buttons">
+      <button class="save" onclick="saveEdit()">Saqlash</button>
+      <button class="secondary" onclick="closeEditModal()">Bekor qilish</button>
+    </div>
+  </div>
+</div>
+
+<!-- PDF ko'rish modali -->
+<div id="pdfViewerModal">
+  <div class="pdf-viewer-box">
+    <div class="pdf-header">
+      <h3><span>📕</span> <span id="pdfViewerTitle">Kitob nomi</span></h3>
+      <div class="pdf-controls">
+        <button onclick="downloadCurrentPdf()">📥 Yuklab olish</button>
+        <button onclick="closePdfViewer()">✖ Yopish</button>
+      </div>
+    </div>
+    <div class="pdf-container" id="pdfContainer">
+      <iframe id="pdfFrame" src=""></iframe>
+    </div>
+  </div>
+</div>
+
+<!-- Bildirishnoma -->
+<div id="notification"></div>
+
+<script>
+// ==================== KITOBLAR DATABASE ====================
+let books = [
+  {n:"O‘tkan kunlar", a:"Abdulla Qodiriy", g:"Roman", pdf: null},
+  {n:"Mehrobdan chayon", a:"Abdulla Qodiriy", g:"Roman", pdf: null},
+  {n:"Shum bola", a:"G‘afur G‘ulom", g:"Qissa", pdf: null},
+  {n:"Sarob", a:"Said Ahmad", g:"Roman", pdf: null},
+  {n:"Kecha va kunduz", a:"Cho‘lpon", g:"Roman", pdf: null},
+  {n:"Navoiy", a:"Oybek", g:"Roman", pdf: null},
+  {n:"Qutlug‘ qon", a:"Mirzakalon Ismoiliy", g:"Roman", pdf: null},
+  {n:"Farg‘ona tong otguncha", a:"Mirzakalon Ismoiliy", g:"Roman", pdf: null},
+  {n:"Ulug‘bek xazinasi", a:"Odil Yoqubov", g:"Roman", pdf: null},
+  {n:"Diyonat", a:"Odil Yoqubov", g:"Roman", pdf: null},
+  {n:"Alpomish", a:"Xalq ijodi", g:"Doston", pdf: null},
+  {n:"Harry Potter va falsafiy tosh", a:"J.K. Rowling", g:"Fantastika", pdf: null},
+  {n:"Harry Potter va maxfiy xona", a:"J.K. Rowling", g:"Fantastika", pdf: null},
+  {n:"Harry Potter va Azkaban mahbusi", a:"J.K. Rowling", g:"Fantastika", pdf: null},
+  {n:"The Alchemist", a:"Paulo Coelho", g:"Falsafa", pdf: null},
+  {n:"Veronika o‘limni xohlaydi", a:"Paulo Coelho", g:"Falsafa", pdf: null},
+  {n:"Shayton va miss Prym", a:"Paulo Coelho", g:"Falsafa", pdf: null},
+  {n:"1984", a:"George Orwell", g:"Fantastika", pdf: null},
+  {n:"Hayvonlar fermasi", a:"George Orwell", g:"Satira", pdf: null},
+  {n:"Jinoyat va jazo", a:"Fyodor Dostoyevskiy", g:"Roman", pdf: null},
+  {n:"Devoni lug‘otit turk", a:"Mahmud Qoshg‘ariy", g:"She'riyat", pdf: null},
+  {n:"Xamsa", a:"Alisher Navoiy", g:"She'riyat", pdf: null},
+  {n:"Boburnoma", a:"Zahiriddin Muhammad Bobur", g:"Tarix", pdf: null},
+  {n:"Ko‘ngil", a:"Erkin Vohidov", g:"She'riyat", pdf: null},
+  {n:"Yorqinoy", a:"Hamza Hakimzoda Niyoziy", g:"Drama", pdf: null},
+  {n:"Sariq devni minib", a:"Xudoyberdi To‘xtaboyev", g:"Fantastika", pdf: null},
+  {n:"5 qizli uy", a:"O‘tkir Hoshimov", g:"Roman", pdf: null},
+  {n:"Ikki eshik orasi", a:"O‘tkir Hoshimov", g:"Roman", pdf: null},
+  {n:"Tushda kechgan umrlar", a:"Tog‘ay Murod", g:"Roman", pdf: null},
+  {n:"Yulduzli tunlar", a:"Pirimqul Qodirov", g:"Roman", pdf: null},
+  {n:"Avlodlar dovoni", a:"Pirimqul Qodirov", g:"Roman", pdf: null},
+  {n:"Don Kixot", a:"Miguel de Cervantes", g:"Roman", pdf: null},
+  {n:"Urush va tinchlik", a:"Lev Tolstoy", g:"Roman", pdf: null},
+  {n:"Anna Karenina", a:"Lev Tolstoy", g:"Roman", pdf: null},
+  {n:"Yuz yillik yolg‘izlik", a:"Gabriel García Márquez", g:"Roman", pdf: null},
+  {n:"Karamazov aka-ukalar", a:"Fyodor Dostoyevskiy", g:"Roman", pdf: null},
+  {n:"Telba", a:"Fyodor Dostoyevskiy", g:"Roman", pdf: null},
+  {n:"Qisqa vaqt ichida dunyo tarixi", a:"H.G. Wells", g:"Ilmiy", pdf: null},
+  {n:"Vaqtning qisqa tarixi", a:"Stephen Hawking", g:"Ilmiy", pdf: null},
+  {n:"Kelajak fizikasi", a:"Michio Kaku", g:"Ilmiy", pdf: null},
+  {n:"Mumkin emas fizikasi", a:"Michio Kaku", g:"Ilmiy", pdf: null}
+];
+
+// ==================== GLOBAL O'ZGARUVCHILAR ====================
+let dark = true;
+let currentEditIndex = -1;
+let currentPdfUrl = null;
+let currentPdfTitle = '';
+let activeFilter = 'all';
+let tempPdfData = null;
+
+// ==================== TEMA FUNKSIYALARI ====================
+function toggleTheme(){
+  dark = !dark;
+  document.body.className = dark ? "" : "light";
+  document.getElementById('themeBtn').textContent = dark ? "🌙 Dark" : "☀️ Light";
+}
+
+// ==================== KIRISH FUNKSIYASI ====================
+function enter(){
+  const username = document.getElementById('username').value || 'Mehmon';
+  document.getElementById('login').style.display = "none";
+  document.getElementById('app').style.display = "block";
+  updateStats();
+  showNotification(`Xush kelibsiz, ${username}! 📚`);
+  loadBooksFromStorage();
+}
+
+// ==================== LOCALSTORAGE AMALLARI ====================
+function saveBooksToStorage(){
+  localStorage.setItem('libraryBooks', JSON.stringify(books));
+}
+
+function loadBooksFromStorage(){
+  const saved = localStorage.getItem('libraryBooks');
+  if(saved){
+    books = JSON.parse(saved);
+    render();
+    updateStats();
+  }
+}
+
+// ==================== PDF YUKLASH FUNKSIYALARI ====================
+function togglePdfUpload(){
+  const section = document.getElementById('pdfUploadSection');
+  section.style.display = section.style.display === 'none' ? 'block' : 'none';
+}
+
+function handlePdfUpload(event){
+  const file = event.target.files[0];
+  if(!file) return;
+  
+  if(file.type !== 'application/pdf'){
+    showNotification('Faqat PDF fayllar yuklash mumkin!', 'error');
+    return;
+  }
+  
+  if(file.size > 50 * 1024 * 1024){
+    showNotification('Fayl hajmi 50MB dan kichik bo‘lishi kerak!', 'error');
+    return;
+  }
+  
+  const progressDiv = document.getElementById('uploadProgress');
+  const progressBar = progressDiv.querySelector('progress');
+  const progressPercent = document.getElementById('progressPercent');
+  
+  progressDiv.style.display = 'block';
+  
+  const reader = new FileReader();
+  
+  reader.onprogress = function(e) {
+    if(e.lengthComputable){
+      const percent = (e.loaded / e.total) * 100;
+      progressBar.value = percent;
+      progressPercent.textContent = Math.round(percent) + '%';
+    }
+  };
+  
+  reader.onload = function(e) {
+    setTimeout(() => {
+      progressDiv.style.display = 'none';
+      document.getElementById('pdfFileInput').value = '';
+      openModal();
+      
+      tempPdfData = {
+        name: file.name.replace('.pdf', ''),
+        data: e.target.result
+      };
+      
+      document.getElementById('fileLabel').innerHTML = `📎 ${file.name} (tayyor)`;
+      showNotification('PDF fayl yuklandi! Endi kitob ma\'lumotlarini kiriting', 'success');
+    }, 500);
+  };
+  
+  reader.readAsDataURL(file);
+}
+
+function updateFileName(input){
+  const file = input.files[0];
+  if(file){
+    document.getElementById('fileLabel').innerHTML = `📎 ${file.name}`;
+  }
+}
+
+function updateEditFileName(input){
+  const file = input.files[0];
+  if(file){
+    document.getElementById('editFileLabel').innerHTML = `📎 ${file.name}`;
+  }
+}
+
+// ==================== MODAL FUNKSIYALARI ====================
+function openModal(){
+  document.getElementById('modal').style.display = "flex";
+}
+
+function closeModal(){
+  document.getElementById('modal').style.display = "none";
+  document.getElementById('name').value = '';
+  document.getElementById('author').value = '';
+  document.getElementById('genre').value = '';
+  document.getElementById('modalPdfFile').value = '';
+  document.getElementById('fileLabel').innerHTML = '📎 PDF fayl tanlash (ixtiyoriy)';
+  tempPdfData = null;
+}
+
+function openEditModal(index){
+  currentEditIndex = index;
+  const book = books[index];
+  document.getElementById('editName').value = book.n;
+  document.getElementById('editAuthor').value = book.a;
+  document.getElementById('editGenre').value = book.g;
+  document.getElementById('editModal').style.display = "flex";
+}
+
+function closeEditModal(){
+  document.getElementById('editModal').style.display = "none";
+  document.getElementById('editPdfFile').value = '';
+  document.getElementById('editFileLabel').innerHTML = '📎 Yangi PDF fayl tanlash';
+  currentEditIndex = -1;
+}
+
+// ==================== PDF KO'RISH FUNKSIYALARI ====================
+function openPdfViewer(book){
+  if(!book.pdf){
+    showNotification('Bu kitob uchun PDF mavjud emas!', 'warning');
+    return;
+  }
+  
+  currentPdfUrl = book.pdf;
+  currentPdfTitle = book.n;
+  
+  document.getElementById('pdfViewerTitle').textContent = book.n;
+  document.getElementById('pdfFrame').src = book.pdf;
+  document.getElementById('pdfViewerModal').style.display = "flex";
+}
+
+function closePdfViewer(){
+  document.getElementById('pdfViewerModal').style.display = "none";
+  document.getElementById('pdfFrame').src = '';
+}
+
+function downloadCurrentPdf(){
+  if(currentPdfUrl){
+    const link = document.createElement('a');
+    link.href = currentPdfUrl;
+    link.download = `${currentPdfTitle}.pdf`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    showNotification('PDF yuklab olinmoqda...', 'success');
+  }
+}
+
+// ==================== KITOB QO'SHISH (TUZATILGAN) ====================
+function addBook(){
+  const name = document.getElementById('name').value.trim();
+  const author = document.getElementById('author').value.trim();
+  const genre = document.getElementById('genre').value.trim();
+  const pdfFile = document.getElementById('modalPdfFile').files[0];
+  
+  if(!name || !author || !genre){
+    showNotification('Iltimos, barcha maydonlarni to‘ldiring!', 'error');
+    return;
+  }
+  
+  if(pdfFile){
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      books.push({
+        n: name,
+        a: author,
+        g: genre,
+        pdf: e.target.result
+      });
+      
+      saveBooksToStorage();
+      closeModal();
+      render();
+      updateStats();
+      showNotification('Kitob PDF bilan qo‘shildi! ✅');
+    };
+    reader.readAsDataURL(pdfFile);
+  }
+  else if(tempPdfData){
+    books.push({
+      n: name,
+      a: author,
+      g: genre,
+      pdf: tempPdfData.data
+    });
+    
+    saveBooksToStorage();
+    closeModal();
+    render();
+    updateStats();
+    showNotification('Kitob PDF bilan qo‘shildi! ✅');
+    tempPdfData = null;
+  }
+  else {
+    books.push({n: name, a: author, g: genre, pdf: null});
+    saveBooksToStorage();
+    closeModal();
+    render();
+    updateStats();
+    showNotification('Kitob muvaffaqiyatli qo‘shildi! ✅');
+  }
+}
+
+// ==================== KITOBNI TAHRIRLASH (TUZATILGAN) ====================
+function saveEdit(){
+  const name = document.getElementById('editName').value.trim();
+  const author = document.getElementById('editAuthor').value.trim();
+  const genre = document.getElementById('editGenre').value.trim();
+  const pdfFile = document.getElementById('editPdfFile').files[0];
+  
+  if(!name || !author || !genre){
+    showNotification('Iltimos, barcha maydonlarni to‘ldiring!', 'error');
+    return;
+  }
+  
+  if(pdfFile){
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      books[currentEditIndex] = {
+        n: name,
+        a: author,
+        g: genre,
+        pdf: e.target.result
+      };
+      
+      saveBooksToStorage();
+      closeEditModal();
+      render();
+      updateStats();
+      showNotification('Kitob tahrirlandi va PDF yangilandi! ✏️');
+    };
+    reader.readAsDataURL(pdfFile);
+  }
+  else {
+    const oldPdf = books[currentEditIndex].pdf;
+    books[currentEditIndex] = {n: name, a: author, g: genre, pdf: oldPdf};
+    
+    saveBooksToStorage();
+    closeEditModal();
+    render();
+    updateStats();
+    showNotification('Kitob tahrirlandi! ✏️');
+  }
+}
+
+// ==================== KITOBNI O'CHIRISH ====================
+function deleteBook(index){
+  if(confirm('Haqiqatan ham bu kitobni o‘chirmoqchimisiz?')){
+    books.splice(index, 1);
+    saveBooksToStorage();
+    render();
+    updateStats();
+    showNotification('Kitob o‘chirildi! 🗑️');
+  }
+}
+
+// ==================== STATISTIKA ====================
+function updateStats(){
+  document.getElementById('totalBooks').textContent = books.length;
+  
+  const pdfBooks = books.filter(b => b.pdf).length;
+  document.getElementById('totalPdfBooks').textContent = pdfBooks;
+  
+  const uniqueAuthors = new Set(books.map(b => b.a)).size;
+  document.getElementById('totalAuthors').textContent = uniqueAuthors;
+}
+
+function filterByType(type){
+  activeFilter = type;
+  
+  if(type === 'pdf'){
+    showNotification('Faqat PDF kitoblar ko‘rsatilmoqda 📕', 'info');
+  } else if(type === 'all'){
+    showNotification('Barcha kitoblar ko‘rsatilmoqda 📚', 'info');
+  }
+  
+  render();
+}
+
+// ==================== BILDIRISHNOMA ====================
+function showNotification(message, type = 'success'){
+  const notification = document.getElementById('notification');
+  notification.textContent = message;
+  notification.className = 'show';
+  notification.style.background = type === 'success' ? '#51cf66' : 
+                                 type === 'error' ? '#ff6b6b' : '#fcc419';
+  
+  setTimeout(() => {
+    notification.classList.remove('show');
+  }, 3000);
+}
+
+// ==================== RENDER FUNKSIYASI ====================
+function render(){
+  const search = document.getElementById('search').value.toLowerCase();
+  const filter = document.getElementById('filter').value;
+  const sort = document.getElementById('sort').value;
+  const booksBox = document.getElementById('books');
+  
+  let filteredBooks = books.filter(b => {
+    const matchesSearch = b.n.toLowerCase().includes(search) || 
+                          b.a.toLowerCase().includes(search);
+    const matchesGenre = filter === "" || b.g === filter;
+    const matchesActiveFilter = activeFilter === 'all' ? true :
+                               activeFilter === 'pdf' ? b.pdf :
+                               true;
+    
+    return matchesSearch && matchesGenre && matchesActiveFilter;
+  });
+  
+  filteredBooks.sort((a, b) => {
+    if(sort === 'name') return a.n.localeCompare(b.n);
+    if(sort === 'author') return a.a.localeCompare(b.a);
+    if(sort === 'pdf'){
+      if(a.pdf && !b.pdf) return -1;
+      if(!a.pdf && b.pdf) return 1;
+      return a.n.localeCompare(b.n);
+    }
+    return 0;
+  });
+  
+  if(filteredBooks.length === 0){
+    booksBox.innerHTML = '<div class="no-results">📭 Hech narsa topilmadi</div>';
+    return;
+  }
+  
+  booksBox.innerHTML = filteredBooks.map((b, index) => {
+    const originalIndex = books.findIndex(book => 
+      book.n === b.n && book.a === b.a && book.g === b.g
+    );
+    
+    return `
+    <div class="book ${b.pdf ? 'has-pdf' : ''}">
+      ${b.pdf ? '<span class="pdf-badge">📕 PDF</span>' : ''}
+      <h4>${b.n}</h4>
+      <p><span style="font-size: 18px;">✍️</span> ${b.a}</p>
+      <p><span style="font-size: 18px;">📘</span> ${b.g}</p>
+      <div class="book-actions">
+        ${b.pdf ? 
+          `<button class="pdf-btn" onclick="openPdfViewer(books[${originalIndex}])">📕 O‘qish</button>` : 
+          `<button disabled style="opacity:0.5; cursor:not-allowed;">📕 PDF yo‘q</button>`
+        }
+        <button class="edit" onclick="openEditModal(${originalIndex})">✏️ Tahrirlash</button>
+        <button onclick="deleteBook(${originalIndex})">🗑️ O‘chirish</button>
+      </div>
+    </div>
+  `}).join('');
+}
+
+// ==================== BOSHLANG'ICH SOZLAMALAR ====================
+document.addEventListener('DOMContentLoaded', () => {
+  render();
+  updateStats();
+  
+  document.addEventListener('keydown', (e) => {
+    if(e.key === 'Escape'){
+      closeModal();
+      closeEditModal();
+      closePdfViewer();
+    }
+  });
+  
+  window.onclick = function(event) {
+    if(event.target === document.getElementById('modal')){
+      closeModal();
+    }
+    if(event.target === document.getElementById('editModal')){
+      closeEditModal();
+    }
+    if(event.target === document.getElementById('pdfViewerModal')){
+      closePdfViewer();
+    }
+  };
+  
+  const uploadArea = document.querySelector('.upload-area');
+  if(uploadArea){
+    uploadArea.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      uploadArea.style.borderColor = 'var(--primary)';
+      uploadArea.style.background = 'rgba(108, 92, 231, 0.1)';
+    });
+    
+    uploadArea.addEventListener('dragleave', (e) => {
+      e.preventDefault();
+      uploadArea.style.borderColor = 'var(--border-dark)';
+      uploadArea.style.background = 'transparent';
+    });
+    
+    uploadArea.addEventListener('drop', (e) => {
+      e.preventDefault();
+      uploadArea.style.borderColor = 'var(--border-dark)';
+      uploadArea.style.background = 'transparent';
+      
+      const file = e.dataTransfer.files[0];
+      if(file && file.type === 'application/pdf'){
+        document.getElementById('pdfFileInput').files = e.dataTransfer.files;
+        handlePdfUpload({target: {files: [file]}});
+      } else {
+        showNotification('Faqat PDF fayllar yuklash mumkin!', 'error');
+      }
+    });
+  }
+});
+</script>
+
+</body>
+</html>

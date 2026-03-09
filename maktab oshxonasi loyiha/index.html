@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🥘 Maktab oshxonasi | To'liq menyu</title>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  }
+
+  :root {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #0f172a;
+    --text-light: #334155;
+    --accent: #0ea5e9;
+    --accent-dark: #0284c7;
+    --accent-soft: #e0f2fe;
+    --success: #10b981;
+    --warning: #f59e0b;
+    --danger: #ef4444;
+    --soft: #e2e8f0;
+    --border: #cbd5e1;
+    --shadow-sm: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+    --shadow-md: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+    --shadow-lg: 0 20px 25px -5px rgb(0 0 0 / 0.1);
+    --radius-sm: 12px;
+    --radius-md: 20px;
+    --radius-lg: 32px;
+  }
+
+  body.dark {
+    --bg: #0b1120;
+    --card: #1e293b;
+    --text: #f1f5f9;
+    --text-light: #cbd5e1;
+    --accent: #38bdf8;
+    --accent-dark: #0284c7;
+    --accent-soft: #1e293b;
+    --soft: #334155;
+    --border: #475569;
+    --shadow-sm: 0 4px 6px -1px rgb(0 0 0 / 0.5);
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    padding: 20px;
+    transition: background 0.3s, color 0.2s;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .container {
+    max-width: 1200px;
+    width: 100%;
+  }
+
+  /* Header qismi */
+  .header {
+    text-align: center;
+    margin-bottom: 30px;
+  }
+
+  h1 {
+    font-size: 2.8rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--accent), var(--success));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+  }
+
+  .subtitle {
+    color: var(--text-light);
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .date-badge {
+    background: var(--accent-soft);
+    padding: 8px 16px;
+    border-radius: 40px;
+    font-size: 0.95rem;
+    border: 1px solid var(--border);
+  }
+
+  /* Boshqaruv paneli */
+  .control-panel {
+    background: var(--card);
+    padding: 24px;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    margin-bottom: 30px;
+    border: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+  }
+
+  .search-box {
+    position: relative;
+    grid-column: span 2;
+  }
+
+  .search-box input {
+    width: 100%;
+    padding: 16px 20px 16px 50px;
+    border-radius: 50px;
+    border: 2px solid var(--soft);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 1rem;
+    transition: all 0.3s;
+  }
+
+  .search-box input:focus {
+    border-color: var(--accent);
+    outline: none;
+    box-shadow: 0 0 0 4px var(--accent-soft);
+  }
+
+  .search-box::before {
+    content: "🔍";
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.2rem;
+    opacity: 0.7;
+  }
+
+  .filter-group {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .filter-select {
+    flex: 1;
+    padding: 14px 20px;
+    border-radius: 50px;
+    border: 2px solid var(--soft);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .filter-select:hover {
+    border-color: var(--accent);
+  }
+
+  .theme-btn {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    border: none;
+    background: var(--accent);
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .theme-btn:hover {
+    transform: rotate(15deg) scale(1.1);
+    background: var(--accent-dark);
+  }
+
+  /* Statistika paneli */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+  }
+
+  .stat-card {
+    background: var(--card);
+    padding: 20px;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border);
+    text-align: center;
+    transition: transform 0.2s;
+  }
+
+  .stat-card:hover {
+    transform: translateY(-5px);
+  }
+
+  .stat-value {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 5px;
+  }
+
+  .stat-label {
+    color: var(--text-light);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  /* Kun navigatsiyasi */
+  .day-navigation {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 25px;
+    background: var(--card);
+    padding: 15px;
+    border-radius: 60px;
+    box-shadow: var(--shadow-sm);
+    justify-content: center;
+  }
+
+  .day-btn {
+    padding: 12px 24px;
+    border-radius: 40px;
+    border: none;
+    background: transparent;
+    color: var(--text);
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .day-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--accent);
+    opacity: 0;
+    transition: opacity 0.2s;
+    z-index: 0;
+    border-radius: 40px;
+  }
+
+  .day-btn span {
+    position: relative;
+    z-index: 1;
+  }
+
+  .day-btn:hover::before {
+    opacity: 0.1;
+  }
+
+  .day-btn.active {
+    background: var(--accent);
+    color: white;
+    box-shadow: 0 4px 15px var(--accent);
+  }
+
+  .day-btn.week-btn {
+    background: var(--accent-soft);
+    border: 2px dashed var(--accent);
+  }
+
+  /* Menyu kartasi */
+  .menu-container {
+    background: var(--card);
+    border-radius: var(--radius-lg);
+    padding: 30px;
+    box-shadow: var(--shadow-lg);
+    margin-bottom: 30px;
+  }
+
+  .day-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 3px solid var(--accent);
+  }
+
+  .day-header h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .day-info {
+    background: var(--accent-soft);
+    padding: 8px 16px;
+    border-radius: 40px;
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+  }
+
+  .menu-item {
+    background: var(--bg);
+    border-radius: var(--radius-md);
+    padding: 20px;
+    border: 1px solid var(--border);
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .menu-item:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--accent);
+  }
+
+  .menu-item.special::before {
+    content: "⭐";
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: 1.5rem;
+    animation: rotate 10s linear infinite;
+  }
+
+  @keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .item-category {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+
+  .category-breakfast { background: #fef3c7; color: #92400e; }
+  .category-lunch { background: #dbeafe; color: #1e40af; }
+  .category-dinner { background: #dcfce7; color: #166534; }
+  .category-drink { background: #fae8ff; color: #6b21a8; }
+  .category-dessert { background: #ffe4e6; color: #9f1239; }
+
+  body.dark .category-breakfast { background: #854d0e; color: #fef9c3; }
+  body.dark .category-lunch { background: #1e3a8a; color: #dbeafe; }
+  body.dark .category-dinner { background: #166534; color: #dcfce7; }
+  body.dark .category-drink { background: #581c87; color: #fae8ff; }
+  body.dark .category-dessert { background: #9f1239; color: #ffe4e6; }
+
+  .item-name {
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .item-description {
+    color: var(--text-light);
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+    line-height: 1.4;
+  }
+
+  .item-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 15px;
+  }
+
+  .item-price {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  .item-price small {
+    font-size: 0.9rem;
+    font-weight: normal;
+    color: var(--text-light);
+  }
+
+  .item-calories {
+    background: var(--soft);
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    color: var(--text-light);
+  }
+
+  .order-btn {
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.2s;
+    width: 100%;
+    margin-top: 15px;
+  }
+
+  .order-btn:hover {
+    background: var(--accent-dark);
+    transform: scale(1.02);
+  }
+
+  /* Haftalik reja uchun maxsus */
+  .week-view .day-section {
+    margin-bottom: 35px;
+    padding: 20px;
+    background: var(--bg);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+  }
+
+  .week-view .day-title {
+    font-size: 1.6rem;
+    color: var(--accent);
+    margin-bottom: 15px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--accent);
+  }
+
+  /* Yuklab olish tugmasi */
+  .download-btn {
+    background: var(--success);
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 20px auto;
+    border: 1px solid var(--border);
+  }
+
+  .download-btn:hover {
+    background: #059669;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+  }
+
+  /* Empty state */
+  .empty-state {
+    text-align: center;
+    padding: 50px;
+    color: var(--text-light);
+  }
+
+  .empty-state .emoji {
+    font-size: 4rem;
+    margin-bottom: 20px;
+    opacity: 0.5;
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    h1 { font-size: 2rem; }
+    .control-panel { grid-template-columns: 1fr; }
+    .search-box { grid-column: span 1; }
+    .day-navigation { border-radius: 20px; }
+    .day-btn { padding: 10px 16px; font-size: 0.9rem; }
+    .menu-grid { grid-template-columns: 1fr; }
+  }
+
+
+
+  /*qo'shimcha*/
+   /* Print versiyasi uchun */
+  @media print {
+    .control-panel, .day-navigation, .download-btn, .theme-btn, .order-btn, .stats-grid {
+      display: none !important;
+    }
+    
+    .menu-container {
+      box-shadow: none !important;
+      background: white !important;
+      color: black !important;
+    }
+    
+    body {
+      background: white !important;
+      padding: 20px !important;
+    }
+    
+    .menu-item {
+      break-inside: avoid;
+      page-break-inside: avoid;
+      border: 1px solid #ccc !important;
+    }
+  }
+
+  /* Yuklanish animatsiyasi */
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  
+  .menu-item {
+    animation: fadeIn 0.5s ease forwards;
+  }
+  
+  /* Hover effektlari */
+  .menu-item:hover .order-btn {
+    background: var(--accent-dark);
+    transform: scale(1.02);
+  }
+  
+  /* Scrollbar design */
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: var(--bg);
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: var(--accent);
+    border-radius: 5px;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-dark);
+  }
+
+  /* Tooltip */
+  .item-calories {
+    position: relative;
+    cursor: help;
+  }
+  
+  .item-calories:hover::after {
+    content: "Kaloriya miqdori";
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--accent);
+    color: white;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    white-space: nowrap;
+    z-index: 10;
+  }
+
+  /* Yangi taom animatsiyasi */
+  @keyframes newDish {
+    0% { box-shadow: 0 0 0 0 var(--accent); }
+    70% { box-shadow: 0 0 0 10px rgba(37, 99, 235, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); }
+  }
+  
+  .menu-item.special {
+    animation: newDish 2s infinite;
+  }
+
+  /* Statistikalar hover */
+  .stat-card {
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .stat-card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+    transform: translateX(-100%);
+  }
+  
+  .stat-card:hover::after {
+    transform: translateX(100%);
+    transition: transform 0.5s;
+  }
+
+  /* Offline indikatori */
+  .offline-indicator {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: var(--danger);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 30px;
+    font-size: 0.9rem;
+    display: none;
+    z-index: 1000;
+  }
+  
+  .offline-indicator.show {
+    display: block;
+    animation: slideIn 0.3s ease;
+  }
+  
+  @keyframes slideIn {
+    from { transform: translateX(100%); }
+    to { transform: translateX(0); }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <!-- Header -->
+  <div class="header">
+    <h1>
+      <span>🥘</span> MAKTAB OSHXONASI
+      <span>🍽️</span>
+    </h1>
+    <div class="subtitle">
+      <span class="date-badge" id="currentDate"></span>
+      <span class="date-badge">🏫 35-maktab</span>
+      <span class="date-badge">👥 850+ o'quvchi</span>
+    </div>
+  </div>
+
+  <!-- Boshqaruv paneli -->
+  <div class="control-panel">
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Taom nomini kiriting... (masalan: osh, manti, shashlik)">
+    </div>
+    
+    <select class="filter-select" id="categoryFilter">
+      <option value="all">Barcha turdagi taomlar</option>
+      <option value="Nonushta">🌅 Nonushta</option>
+      <option value="Tushlik">☀️ Tushlik</option>
+      <option value="Kechki ovqat">🌙 Kechki ovqat</option>
+      <option value="Ichimlik">🥤 Ichimliklar</option>
+      <option value="Shirinlik">🍰 Shirinliklar</option>
+    </select>
+
+    <select class="filter-select" id="priceFilter">
+      <option value="all">Barcha narxlar</option>
+      <option value="0-5000">0 - 5 000 so'm</option>
+      <option value="5000-10000">5 000 - 10 000 so'm</option>
+      <option value="10000-15000">10 000 - 15 000 so'm</option>
+      <option value="15000-20000">15 000 - 20 000 so'm</option>
+      <option value="20000+">20 000+ so'm</option>
+    </select>
+
+    <select class="filter-select" id="calorieFilter">
+      <option value="all">Barcha kaloriyalar</option>
+      <option value="low">Past kaloriya ( < 300)</option>
+      <option value="medium">O'rtacha (300-600)</option>
+      <option value="high">Yuqori (600+)</option>
+    </select>
+
+    <button class="theme-btn" id="themeToggle">🌙</button>
+  </div>
+
+  <!-- Statistika -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-value" id="totalDishes">0</div>
+      <div class="stat-label">Jami taomlar</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value" id="avgPriceStat">0</div>
+      <div class="stat-label">O'rtacha narx</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value" id="specialCount">0</div>
+      <div class="stat-label">Kunning taomlari</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value" id="calorieAvg">0</div>
+      <div class="stat-label">O'rtacha kaloriya</div>
+    </div>
+  </div>
+
+  <!-- Kun navigatsiyasi -->
+  <div class="day-navigation">
+    <button class="day-btn active" data-day="monday"><span>📅 Dushanba</span></button>
+    <button class="day-btn" data-day="tuesday"><span>📅 Seshanba</span></button>
+    <button class="day-btn" data-day="wednesday"><span>📅 Chorshanba</span></button>
+    <button class="day-btn" data-day="thursday"><span>📅 Payshanba</span></button>
+    <button class="day-btn" data-day="friday"><span>📅 Juma</span></button>
+    <button class="day-btn week-btn" id="weekViewBtn"><span>📋 Haftalik reja</span></button>
+  </div>
+
+  <!-- Menyu chiqadigan joy -->
+  <div class="menu-container" id="menuContainer"></div>
+
+  <!-- Yuklab olish tugmasi -->
+  <button class="download-btn" id="downloadMenu">
+    <span>📥</span> Menyuni yuklab olish (PDF)
+    <span>📥</span>
+  </button>
+</div>
+
+<script>
+  (function() {
+    // KENGAYTIRILGAN MA'LUMOTLAR - 50+ TA TAOM
+    const menus = {
+      monday: [
+        { name: "Sutli bo‘tqa", price: 5000, type: "Nonushta", calories: 320, description: "Sut, guruch, sariyog'", special: false },
+        { name: "Tuxum", price: 3000, type: "Nonushta", calories: 150, description: "2 dona qaynatilgan tuxum", special: false },
+        { name: "Non va saryog'", price: 2000, type: "Nonushta", calories: 200, description: "Yangi non va sariyog'", special: false },
+        { name: "Osh", price: 12000, type: "Tushlik", calories: 580, description: "Palov, sabzi, go'sht", special: true },
+        { name: "Sho‘rva", price: 8000, type: "Tushlik", calories: 250, description: "Molly go'shti sho'rvasi", special: false },
+        { name: "Mastava", price: 7000, type: "Tushlik", calories: 280, description: "Guruchli sho'rva", special: false },
+        { name: "Chuchvara", price: 9000, type: "Tushlik", calories: 350, description: "Suvda chuchvara", special: false },
+        { name: "Kompot", price: 2000, type: "Ichimlik", calories: 90, description: "Quritilgan mevalardan", special: false },
+        { name: "Choy", price: 1000, type: "Ichimlik", calories: 0, description: "Ko'k yoki qora choy", special: false }
+      ],
+      tuesday: [
+        { name: "Omlet", price: 6000, type: "Nonushta", calories: 280, description: "3 tuxumli omlet, pishloq", special: false },
+        { name: "Kasha", price: 4000, type: "Nonushta", calories: 250, description: "Suli bo'tqasi, asal", special: false },
+        { name: "Sosiskali", price: 5500, type: "Nonushta", calories: 350, description: "2 sosiska, no'xat pyuresi", special: false },
+        { name: "Lag‘mon", price: 13000, type: "Tushlik", calories: 620, description: "Uy lag'mon, go'sht, sabzavotlar", special: true },
+        { name: "Manti", price: 14000, type: "Tushlik", calories: 580, description: "4 dona manti, qatiq", special: false },
+        { name: "Kotlet", price: 8000, type: "Tushlik", calories: 380, description: "Kartoshka pyuresi bilan", special: false },
+        { name: "Shashlik", price: 15000, type: "Tushlik", calories: 450, description: "Molly go'shtidan 2 lik", special: false },
+        { name: "Ayron", price: 3000, type: "Ichimlik", calories: 80, description: "Suvli ayron", special: false },
+        { name: "Pirojniy", price: 5000, type: "Shirinlik", calories: 320, description: "Kartoshka pirojniy", special: false }
+      ],
+      wednesday: [
+        { name: "Pishloqli sendvich", price: 5500, type: "Nonushta", calories: 350, description: "Tost, pishloq, kolbasa", special: false },
+        { name: "Guruch bo‘tqa", price: 4000, type: "Nonushta", calories: 280, description: "Sutli guruch", special: false },
+        { name: "Blini", price: 5000, type: "Nonushta", calories: 290, description: "3 dona blin, smetana", special: true },
+        { name: "Sho‘rva", price: 11000, type: "Tushlik", calories: 320, description: "Mastava, mol go'shti", special: false },
+        { name: "Jarkop", price: 12000, type: "Tushlik", calories: 540, description: "Kartoshka qovurma, go'sht", special: false },
+        { name: "Samsa", price: 8000, type: "Tushlik", calories: 410, description: "Go'shtli samsa", special: false },
+        { name: "Dolma", price: 11000, type: "Tushlik", calories: 380, description: "Uzum bargida", special: false },
+        { name: "Holodets", price: 6000, type: "Tushlik", calories: 190, description: "Go'shtli jele", special: false },
+        { name: "Kissel", price: 2500, type: "Ichimlik", calories: 110, description: "Mevali kissel", special: false }
+      ],
+      thursday: [
+        { name: "Pankeyk", price: 7000, type: "Nonushta", calories: 380, description: "Asal, murabbo bilan", special: false },
+        { name: "Manniy", price: 4000, type: "Nonushta", calories: 260, description: "Manniy bo'tqa", special: false },
+        { name: "Grenki", price: 3500, type: "Nonushta", calories: 210, description: "Nonushta uchun krutonlar", special: false },
+        { name: "Manti", price: 14000, type: "Tushlik", calories: 580, description: "5 dona manti", special: true },
+        { name: "Bifshteks", price: 16000, type: "Tushlik", calories: 520, description: "Garnir bilan", special: false },
+        { name: "Kartoshka fri", price: 5000, type: "Tushlik", calories: 360, description: "Ketchup bilan", special: false },
+        { name: "Seld pod shuboy", price: 7000, type: "Tushlik", calories: 240, description: "Seld balig'i", special: false },
+        { name: "Mors", price: 3000, type: "Ichimlik", calories: 95, description: "Klyukva morsi", special: false },
+        { name: "Ekler", price: 6000, type: "Shirinlik", calories: 280, description: "Kremli ekler", special: false }
+      ],
+      friday: [
+        { name: "Choy + non", price: 3000, type: "Nonushta", calories: 150, description: "Issiq choy, tandi non", special: false },
+        { name: "Syrniki", price: 6000, type: "Nonushta", calories: 320, description: "Smetana bilan", special: false },
+        { name: "Zapekanka", price: 5000, type: "Nonushta", calories: 290, description: "Tvorogli zapekanka", special: false },
+        { name: "Somsa", price: 8000, type: "Tushlik", calories: 410, description: "Go'shtli somsa", special: true },
+        { name: "Pitsa", price: 15000, type: "Tushlik", calories: 680, description: "Mini pitsa, kolbasa", special: false },
+        { name: "Gamburger", price: 12000, type: "Tushlik", calories: 550, description: "Kotletli burger", special: false },
+        { name: "Xot-dog", price: 7000, type: "Tushlik", calories: 380, description: "Sosiskali", special: false },
+        { name: "Shaurma", price: 13000, type: "Tushlik", calories: 590, description: "Tovuq go'shtli", special: false },
+        { name: "Limonad", price: 4000, type: "Ichimlik", calories: 150, description: "Uy limonadi", special: false },
+        { name: "Muzqaymoq", price: 5000, type: "Shirinlik", calories: 210, description: "Vanilli muzqaymoq", special: false },
+        { name: "Kompot", price: 2000, type: "Ichimlik", calories: 90, description: "Olma kompoti", special: false }
+      ]
+    };
+
+    // Kunlarning chiroyli nomlari
+    const dayNames = {
+      monday: 'Dushanba', tuesday: 'Seshanba', wednesday: 'Chorshanba',
+      thursday: 'Payshanba', friday: 'Juma'
+    };
+
+    // Kategoriyalar uchun ranglar
+    const categoryColors = {
+      'Nonushta': 'category-breakfast',
+      'Tushlik': 'category-lunch',
+      'Kechki ovqat': 'category-dinner',
+      'Ichimlik': 'category-drink',
+      'Shirinlik': 'category-dessert'
+    };
+
+    // Global o'zgaruvchilar
+    let currentDay = 'monday';
+    let isWeekView = false;
+    let filters = {
+      search: '',
+      category: 'all',
+      price: 'all',
+      calorie: 'all'
+    };
+
+    // DOM elementlar
+    const menuContainer = document.getElementById('menuContainer');
+    const searchInput = document.getElementById('searchInput');
+    const categoryFilter = document.getElementById('categoryFilter');
+    const priceFilter = document.getElementById('priceFilter');
+    const calorieFilter = document.getElementById('calorieFilter');
+    const dayButtons = document.querySelectorAll('.day-btn[data-day]');
+    const weekBtn = document.getElementById('weekViewBtn');
+    const themeToggle = document.getElementById('themeToggle');
+    const downloadBtn = document.getElementById('downloadMenu');
+
+    // Statistika elementlari
+    const totalDishesEl = document.getElementById('totalDishes');
+    const avgPriceStatEl = document.getElementById('avgPriceStat');
+    const specialCountEl = document.getElementById('specialCount');
+    const calorieAvgEl = document.getElementById('calorieAvg');
+
+    // Sana ko'rsatish
+    document.getElementById('currentDate').textContent = new Date().toLocaleDateString('uz-UZ', { 
+      year: 'numeric', month: 'long', day: 'numeric' 
+    });
+
+    // === FILTR FUNKSIYALARI ===
+    function filterItem(item) {
+      // Search filter
+      if (filters.search && !item.name.toLowerCase().includes(filters.search.toLowerCase())) {
+        return false;
+      }
+
+      // Category filter
+      if (filters.category !== 'all' && item.type !== filters.category) {
+        return false;
+      }
+
+      // Price filter
+      if (filters.price !== 'all') {
+        const [min, max] = filters.price.split('-').map(Number);
+        if (filters.price === '20000+') {
+          if (item.price <= 20000) return false;
+        } else {
+          if (item.price < min || item.price > max) return false;
+        }
+      }
+
+      // Calorie filter
+      if (filters.calorie !== 'all') {
+        if (filters.calorie === 'low' && item.calories >= 300) return false;
+        if (filters.calorie === 'medium' && (item.calories < 300 || item.calories > 600)) return false;
+        if (filters.calorie === 'high' && item.calories <= 600) return false;
+      }
+
+      return true;
+    }
+
+    // Statistikani hisoblash
+    function calculateStats(items) {
+      const filtered = items.filter(filterItem);
+      const total = filtered.length;
+      const avgPrice = total ? Math.round(filtered.reduce((acc, i) => acc + i.price, 0) / total) : 0;
+      const specials = filtered.filter(i => i.special).length;
+      const avgCalories = total ? Math.round(filtered.reduce((acc, i) => acc + i.calories, 0) / total) : 0;
+
+      totalDishesEl.textContent = total;
+      avgPriceStatEl.textContent = avgPrice ? avgPrice.toLocaleString() + ' so‘m' : '0 so‘m';
+      specialCountEl.textContent = specials;
+      calorieAvgEl.textContent = avgCalories ? avgCalories + ' kkal' : '0';
+    }
+
+    // Bir kun uchun HTML yaratish
+    function renderSingleDay(day) {
+      const items = menus[day] || [];
+      const filtered = items.filter(filterItem);
+
+      if (filtered.length === 0) {
+        return `
+          <div class="empty-state">
+            <div class="emoji">🔍</div>
+            <h3>Hech narsa topilmadi</h3>
+            <p>Boshqa filtr yoki qidiruv so'zini kiriting</p>
+          </div>
+        `;
+      }
+
+      calculateStats(items); // Umumiy statistikani yangilash
+
+      return `
+        <div class="day-header">
+          <h2>
+            <span>${dayNames[day]}</span>
+          </h2>
+          <div class="day-info">
+            ${filtered.length} ta taom
+          </div>
+        </div>
+        <div class="menu-grid">
+          ${filtered.map(item => `
+            <div class="menu-item ${item.special ? 'special' : ''}">
+              <span class="item-category ${categoryColors[item.type] || ''}">${item.type}</span>
+              <div class="item-name">
+                ${item.name}
+                ${item.special ? '<span style="color: #f59e0b;">⭐</span>' : ''}
+              </div>
+              <div class="item-description">${item.description}</div>
+              <div class="item-footer">
+                <div class="item-price">
+                  ${item.price.toLocaleString()} <small>so‘m</small>
+                </div>
+                <div class="item-calories">
+                  🔥 ${item.calories} kkal
+                </div>
+              </div>
+              <button class="order-btn" onclick="alert('✅ ${item.name} buyurtma qilindi!')">
+                Buyurtma berish
+              </button>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    // Haftalik reja uchun HTML
+    function renderWeekView() {
+      let allItems = [];
+      let html = '<div class="week-view">';
+      
+      for (let day in menus) {
+        const items = menus[day].filter(filterItem);
+        if (items.length === 0) continue;
+
+        allItems = [...allItems, ...items];
+
+        html += `
+          <div class="day-section">
+            <div class="day-title">📌 ${dayNames[day]}</div>
+            <div class="menu-grid">
+              ${items.map(item => `
+                <div class="menu-item ${item.special ? 'special' : ''}">
+                  <span class="item-category ${categoryColors[item.type] || ''}">${item.type}</span>
+                  <div class="item-name">
+                    ${item.name}
+                                      ${item.special ? '<span style="color: #f59e0b;">⭐</span>' : ''}
+                  </div>
+                  <div class="item-description">${item.description}</div>
+                  <div class="item-footer">
+                    <div class="item-price">
+                      ${item.price.toLocaleString()} <small>so‘m</small>
+                    </div>
+                    <div class="item-calories">
+                      🔥 ${item.calories} kkal
+                    </div>
+                  </div>
+                  <button class="order-btn" onclick="alert('✅ ${item.name} buyurtma qilindi!')">
+                    Buyurtma berish
+                  </button>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      if (allItems.length === 0) {
+        return `
+          <div class="empty-state">
+            <div class="emoji">🔍</div>
+            <h3>Hech narsa topilmadi</h3>
+            <p>Boshqa filtr yoki qidiruv so'zini kiriting</p>
+          </div>
+        `;
+      }
+
+      calculateStats(allItems); // Umumiy statistikani hisoblash
+      html += '</div>';
+      return html;
+    }
+
+    // Asosiy render funksiyasi
+    function render() {
+      if (isWeekView) {
+        menuContainer.innerHTML = renderWeekView();
+      } else {
+        menuContainer.innerHTML = renderSingleDay(currentDay);
+      }
+    }
+
+    // Event listener'lar
+    searchInput.addEventListener('input', (e) => {
+      filters.search = e.target.value;
+      render();
+    });
+
+    categoryFilter.addEventListener('change', (e) => {
+      filters.category = e.target.value;
+      render();
+    });
+
+    priceFilter.addEventListener('change', (e) => {
+      filters.price = e.target.value;
+      render();
+    });
+
+    calorieFilter.addEventListener('change', (e) => {
+      filters.calorie = e.target.value;
+      render();
+    });
+
+    // Kun tugmalari
+    dayButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        isWeekView = false;
+        currentDay = btn.dataset.day;
+        
+        // Active klasslarni yangilash
+        dayButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        weekBtn.classList.remove('active');
+        
+        render();
+      });
+    });
+
+    // Haftalik reja
+    weekBtn.addEventListener('click', () => {
+      isWeekView = true;
+      dayButtons.forEach(b => b.classList.remove('active'));
+      weekBtn.classList.add('active');
+      render();
+    });
+
+    // Tema almashtirish
+    themeToggle.addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+      themeToggle.textContent = document.body.classList.contains('dark') ? '☀️' : '🌙';
+      
+      // Tema o'zgarganini localStorage ga saqlash
+      localStorage.setItem('theme', document.body.classList.contains('dark') ? 'dark' : 'light');
+    });
+
+    // Saqlangan temani yuklash
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme === 'dark') {
+      document.body.classList.add('dark');
+      themeToggle.textContent = '☀️';
+    }
+
+    // Menyuni yuklab olish (PDF sifatida)
+    downloadBtn.addEventListener('click', () => {
+      const content = menuContainer.innerText;
+      const blob = new Blob([content], { type: 'text/plain' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `maktab-menusi-${new Date().toISOString().split('T')[0]}.txt`;
+      a.click();
+      URL.revokeObjectURL(url);
+      
+      // Foydalanuvchiga xabar
+      alert('📥 Menyu yuklab olindi!');
+    });
+
+    // Qo'shimcha: Kaloriya bo'yicha tavsiyalar
+    function getCalorieAdvice(calories) {
+      if (calories < 300) return "🥗 Yengil taom";
+      if (calories < 600) return "🍲 O'rtacha";
+      return "🍖 To'yimli";
+    }
+
+    // Qo'shimcha: Narx formatlash
+    function formatPrice(price) {
+      return price.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' so‘m';
+    }
+
+    // Boshlang'ich render
+    render();
+
+    // Har 5 sekundda yangilanish (real-time ma'lumotlar uchun)
+    // setInterval(render, 5000);
+
+    // Klaviatura qisqa yulllari
+    document.addEventListener('keydown', (e) => {
+      // Ctrl + F - qidiruvga fokus
+      if (e.ctrlKey && e.key === 'f') {
+        e.preventDefault();
+        searchInput.focus();
+      }
+      
+      // Esc - filtrlarni tozalash
+      if (e.key === 'Escape') {
+        searchInput.value = '';
+        filters.search = '';
+        render();
+      }
+    });
+
+    // Mobil uchun swipe (siljitish)
+    let touchStartX = 0;
+    let touchEndX = 0;
+
+    document.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    });
+
+    document.addEventListener('touchend', (e) => {
+      touchEndX = e.changedTouches[0].screenX;
+      handleSwipe();
+    });
+
+    function handleSwipe() {
+      const days = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday'];
+      const currentIndex = days.indexOf(currentDay);
+      
+      if (touchEndX < touchStartX - 50 && currentIndex < days.length - 1) {
+        // Chapga swipe - keyingi kun
+        currentDay = days[currentIndex + 1];
+        isWeekView = false;
+        updateActiveButtons();
+        render();
+      }
+      
+      if (touchEndX > touchStartX + 50 && currentIndex > 0) {
+        // O'ngga swipe - oldingi kun
+        currentDay = days[currentIndex - 1];
+        isWeekView = false;
+        updateActiveButtons();
+        render();
+      }
+    }
+
+    function updateActiveButtons() {
+      dayButtons.forEach(b => {
+        b.classList.remove('active');
+        if (b.dataset.day === currentDay) {
+          b.classList.add('active');
+        }
+      });
+      weekBtn.classList.remove('active');
+    }
+
+    // Print versiyasi
+    window.printMenu = function() {
+      window.print();
+    };
+
+    // Statistika animatsiyasi
+    function animateValue(element, start, end, duration) {
+      const range = end - start;
+      const increment = range / (duration / 10);
+      let current = start;
+      
+      const timer = setInterval(() => {
+        current += increment;
+        element.textContent = Math.round(current).toLocaleString();
+        
+        if (current >= end) {
+          element.textContent = end.toLocaleString();
+          clearInterval(timer);
+        }
+      }, 10);
+    }
+
+    // Taomlarni saralash
+    function sortItems(items, by = 'name') {
+      return [...items].sort((a, b) => {
+        if (by === 'price') return a.price - b.price;
+        if (by === 'calories') return a.calories - b.calories;
+        return a.name.localeCompare(b.name);
+      });
+    }
+
+    // Foydalanuvchi sozlamalarini saqlash
+    function saveUserPreferences() {
+      const prefs = {
+        theme: document.body.classList.contains('dark') ? 'dark' : 'light',
+        lastView: isWeekView ? 'week' : currentDay,
+        filters: filters
+      };
+      localStorage.setItem('menuPrefs', JSON.stringify(prefs));
+    }
+
+    // Sozlamalarni yuklash
+    function loadUserPreferences() {
+      const saved = localStorage.getItem('menuPrefs');
+      if (saved) {
+        try {
+          const prefs = JSON.parse(saved);
+          if (prefs.theme === 'dark') {
+            document.body.classList.add('dark');
+            themeToggle.textContent = '☀️';
+          }
+          if (prefs.lastView === 'week') {
+            isWeekView = true;
+            weekBtn.classList.add('active');
+          } else if (prefs.lastView) {
+            currentDay = prefs.lastView;
+          }
+          if (prefs.filters) {
+            filters = prefs.filters;
+            searchInput.value = filters.search || '';
+            categoryFilter.value = filters.category || 'all';
+            priceFilter.value = filters.price || 'all';
+            calorieFilter.value = filters.calorie || 'all';
+          }
+        } catch (e) {
+          console.log('Sozlamalarni yuklashda xatolik');
+        }
+      }
+    }
+
+    // Sozlamalarni yuklash
+    loadUserPreferences();
+
+    // O'zgarishlarni saqlash
+    window.addEventListener('beforeunload', saveUserPreferences);
+
+    // Konsolga ma'lumot (developer uchun)
+    console.log('🍽️ Maktab oshxonasi menyusi yuklandi');
+    console.log(`📊 Jami taomlar: ${Object.values(menus).flat().length} ta`);
+    console.log('✨ Kunning taomlari:', Object.values(menus).flat().filter(m => m.special).length);
+    
+    // Qo'shimcha: Eng arzon va eng qimmat taomlar
+    const allDishes = Object.values(menus).flat();
+    const cheapest = Math.min(...allDishes.map(d => d.price));
+    const expensive = Math.max(...allDishes.map(d => d.price));
+    
+    console.log(`💰 Eng arzon: ${formatPrice(cheapest)}`);
+    console.log(`💎 Eng qimmat: ${formatPrice(expensive)}`);
+
+    // Kaloriya bo'yicha tavsiya
+    const avgCalories = Math.round(allDishes.reduce((acc, d) => acc + d.calories, 0) / allDishes.length);
+    console.log(`🔥 O'rtacha kaloriya: ${avgCalories} kkal`);
+    console.log(`💪 Tavsiya: ${getCalorieAdvice(avgCalories)}`);
+
+    // Responsive design uchun
+    function checkMobile() {
+      if (window.innerWidth <= 768) {
+        console.log('📱 Mobil versiya');
+      }
+    }
+    
+    window.addEventListener('resize', checkMobile);
+    checkMobile();
+
+    // Xato qayd qilish
+    window.onerror = function(msg, url, line) {
+      console.log('❌ Xato:', msg, 'qator:', line);
+      return false;
+    };
+  })();
+
+ 
+
+  /* Internet holatini tekshirish */
+  window.addEventListener('offline', () => {
+    const indicator = document.createElement('div');
+    indicator.className = 'offline-indicator show';
+    indicator.textContent = '🌐 Internet aloqasi yo‘q';
+    document.body.appendChild(indicator);
+    
+    setTimeout(() => {
+      indicator.remove();
+    }, 3000);
+  });
+
+  window.addEventListener('online', () => {
+    const indicator = document.createElement('div');
+    indicator.className = 'offline-indicator show';
+    indicator.style.background = 'var(--success)';
+    indicator.textContent = '✅ Internet aloqasi tiklandi';
+    document.body.appendChild(indicator);
+    
+    setTimeout(() => {
+      indicator.remove();
+    }, 3000);
+  });
+  </script>
+<!-- Offline indikatori uchun div -->
+<div class="offline-indicator" id="offlineIndicator"></div>
+
+</body>
+</html>
